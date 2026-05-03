@@ -63,10 +63,10 @@ wuseling/
 │       ├── ai_brain.gd              # AI 决策核心
 │       └── ai_weights.gd            # AI 权重配置
 └── data/
-	├── buildings.json               # 建筑配置数据
-	├── actions.json                 # 行动配置数据
-	├── materials.json               # 材料配置
-	└── ai_config.json               # AI 难度配置
+    ├── buildings.json               # 建筑配置数据
+    ├── actions.json                 # 行动配置数据
+    ├── materials.json               # 材料配置
+    └── ai_config.json               # AI 难度配置
 ```
 
 ---
@@ -78,70 +78,70 @@ wuseling/
 ```gdscript
 # 五色令签
 enum TokenColor {
-	BLACK,   # 黑·兵祸
-	GOLD,    # 金·建造
-	RED,     # 赤·人心
-	CYAN,    # 青·文化
-	PURPLE   # 紫·天命
+    BLACK,   # 黑·兵祸
+    GOLD,    # 金·建造
+    RED,     # 赤·人心
+    CYAN,    # 青·文化
+    PURPLE   # 紫·天命
 }
 
 # 建筑类型
 enum BuildingType {
-	FORTRESS,    # 堡垒
-	RESOURCE,    # 资源场
-	BARRACKS,    # 兵营
-	ACADEMY,     # 学院
-	TAVERN,      # 酒馆
-	WORKSHOP     # 工坊
+    FORTRESS,    # 堡垒
+    RESOURCE,    # 资源场
+    BARRACKS,    # 兵营
+    ACADEMY,     # 学院
+    TAVERN,      # 酒馆
+    WORKSHOP     # 工坊
 }
 
 # 材料类型
 enum Material {
-	STONE,   # 石材
-	IRON,    # 铁材
-	WOOD,    # 木材
-	CLOTH    # 布料
+    STONE,   # 石材
+    IRON,    # 铁材
+    WOOD,    # 木材
+    CLOTH    # 布料
 }
 
 # 格子类型
 enum HexType {
-	NORMAL,       # 普通格
-	CAPITAL,      # 主城格
-	RESOURCE,     # 资源点
-	ALTAR         # 祭天坛
+    NORMAL,       # 普通格
+    CAPITAL,      # 主城格
+    RESOURCE,     # 资源点
+    ALTAR         # 祭天坛
 }
 
 # 忠诚度档位（仅显示档位，不显示精确值）
 enum LoyaltyTier {
-	STABLE,     # 稳定 ≥ 60
-	SHAKY,      # 动摇 30~59
-	DANGER      # 危险 < 30
+    STABLE,     # 稳定 ≥ 60
+    SHAKY,      # 动摇 30~59
+    DANGER      # 危险 < 30
 }
 
 # 角色类型
 enum CharacterRole {
-	ADAPTABLE,   # 变通者
-	STRATEGIST,  # 谋定者
-	RESERVER     # 蓄势者
+    ADAPTABLE,   # 变通者
+    STRATEGIST,  # 谋定者
+    RESERVER     # 蓄势者
 }
 
 # 行动分类（用于 UI 组织）
 enum ActionCategory {
-	AVAILABLE_ALL,  # 全部可用行动
-	BLACK_MILITARY, # 黑·兵祸
-	GOLD_BUILD,     # 金·建造
-	RED_PEOPLE,     # 赤·人心
-	CYAN_CULTURE,   # 青·文化
-	PURPLE_MANDATE  # 紫·天命
+    AVAILABLE_ALL,  # 全部可用行动
+    BLACK_MILITARY, # 黑·兵祸
+    GOLD_BUILD,     # 金·建造
+    RED_PEOPLE,     # 赤·人心
+    CYAN_CULTURE,   # 青·文化
+    PURPLE_MANDATE  # 紫·天命
 }
 
 # 胜利路径
 enum VictoryPath {
-	DOMINANCE,  # 黑·霸业
-	WEALTH,     # 金·富甲
-	ALLEGIANCE, # 赤·归心
-	CULTURE,    # 青·文治
-	MANDATE     # 紫·天命
+    DOMINANCE,  # 黑·霸业
+    WEALTH,     # 金·富甲
+    ALLEGIANCE, # 赤·归心
+    CULTURE,    # 青·文治
+    MANDATE     # 紫·天命
 }
 ```
 
@@ -197,10 +197,10 @@ var troops: int = 600     # 总兵力
 
 # 材料库存
 var materials: Dictionary = {
-	Material.STONE: 0,
-	Material.IRON: 0,
-	Material.WOOD: 0,
-	Material.CLOTH: 0
+    Material.STONE: 0,
+    Material.IRON: 0,
+    Material.WOOD: 0,
+    Material.CLOTH: 0
 }
 
 # 属性（初始 10 点分配）
@@ -364,9 +364,9 @@ MainScene (Control)
 │   │   └── HexActionsList                           # 该格子可执行的操作
 │
 └── VictoryScreen (ColorRect + Control)               # 胜利结算（初始隐藏）
-	├── VictoryLabel
-	├── PathDescriptionLabel
-	└── RestartButton
+    ├── VictoryLabel
+    ├── PathDescriptionLabel
+    └── RestartButton
 ```
 
 ### 4.2 行动分类折叠展开
@@ -407,44 +407,44 @@ MainScene (Control)
 ### 5.1 回合内状态流转
 
 ```
-					┌────────────────────┐
-					│   IDLE              │
-					│   等待玩家操作      │
-					└───┬────┬────┬──────┘
-						│    │    │
-		  点击格子      │    │    │   点击行动按钮
-						▼    │    ▼
-			  ┌──────────┐  │  ┌──────────────┐
-			  │ 查看格子  │  │  │ 行动已选中    │
-			  │ 信息弹窗  │  │  │ (无地图交互)  │
-			  └──────────┘  │  └──────┬───────┘
-							│         │
-					 点弹窗内行动      │
-							│         │
-							▼         ▼
-					  ┌──────────────────────┐
-					  │  目标选择              │
-					  │  地图可交互格上浮亮起  │
-					  │  当前选中行动闪烁      │
-					  │  相关签高亮            │
-					  └──────┬───────────────┘
-							 │ 点击目标格
-							 ▼
-					  ┌──────────────────────┐
-					  │  执行                 │
-					  │  消耗签 → 结算效果    │
-					  │  更新地图 + 更新资源  │
-					  │  胜利条件检查          │
-					  └──────┬───────────────┘
-							 │
-					┌────────▼────────┐
-					│ 还有签 + 行动？  │
-					└──┬─────────┬───┘
-				   是  │         │ 否
-					   ▼         ▼
-					IDLE      ┌──────────┐
-							  │ 结束回合  │
-							  └──────────┘
+                    ┌────────────────────┐
+                    │   IDLE              │
+                    │   等待玩家操作      │
+                    └───┬────┬────┬──────┘
+                        │    │    │
+          点击格子      │    │    │   点击行动按钮
+                        ▼    │    ▼
+              ┌──────────┐  │  ┌──────────────┐
+              │ 查看格子  │  │  │ 行动已选中    │
+              │ 信息弹窗  │  │  │ (无地图交互)  │
+              └──────────┘  │  └──────┬───────┘
+                            │         │
+                     点弹窗内行动      │
+                            │         │
+                            ▼         ▼
+                      ┌──────────────────────┐
+                      │  目标选择              │
+                      │  地图可交互格上浮亮起  │
+                      │  当前选中行动闪烁      │
+                      │  相关签高亮            │
+                      └──────┬───────────────┘
+                             │ 点击目标格
+                             ▼
+                      ┌──────────────────────┐
+                      │  执行                 │
+                      │  消耗签 → 结算效果    │
+                      │  更新地图 + 更新资源  │
+                      │  胜利条件检查          │
+                      └──────┬───────────────┘
+                             │
+                    ┌────────▼────────┐
+                    │ 还有签 + 行动？  │
+                    └──┬─────────┬───┘
+                   是  │         │ 否
+                       ▼         ▼
+                    IDLE      ┌──────────┐
+                              │ 结束回合  │
+                              └──────────┘
 ```
 
 ### 5.2 地图格子可交互判断
@@ -453,15 +453,15 @@ MainScene (Control)
 
 ```gdscript
 func get_valid_targets(action_id: String) -> Array[Vector2i]:
-	match action_id:
-		"march":        # 行军：己方有驻军的格相邻的己方/中立格
-		"assault":      # 攻城：相邻的敌方格
-		"build":        # 建造：己方无建筑的空格（非主城）
-		"fortify":      # 加固：己方格
-		"pacify":       # 安抚：己方格
-		"farm":         # 屯田：己方格
-		"road":         # 修路：己方相邻两格
-		# ...
+    match action_id:
+        "march":        # 行军：己方有驻军的格相邻的己方/中立格
+        "assault":      # 攻城：相邻的敌方格
+        "build":        # 建造：己方无建筑的空格（非主城）
+        "fortify":      # 加固：己方格
+        "pacify":       # 安抚：己方格
+        "farm":         # 屯田：己方格
+        "road":         # 修路：己方相邻两格
+        # ...
 ```
 
 亮起颜色约定：
@@ -501,60 +501,60 @@ func get_valid_targets(action_id: String) -> Array[Vector2i]:
 ```json
 [
   {
-	"id": "recruit_troops",
-	"name": "征兵",
-	"token_color": "BLACK",
-	"token_count": 1,
-	"cost": { "grain": 100 },
-	"effect": { "troops": 200 },
-	"category": "BLACK_MILITARY",
-	"requires_map_target": false,
-	"conditions": { "grain_min": 100 }
+    "id": "recruit_troops",
+    "name": "征兵",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": { "grain": 100 },
+    "effect": { "troops": 200 },
+    "category": "BLACK_MILITARY",
+    "requires_map_target": false,
+    "conditions": { "grain_min": 100 }
   },
   {
-	"id": "march",
-	"name": "行军",
-	"token_color": "BLACK",
-	"token_count": 1,
-	"cost": {},
-	"category": "BLACK_MILITARY",
-	"requires_map_target": true,
-	"target_filter": "adjacent_owned_or_neutral",
-	"conditions": {}
+    "id": "march",
+    "name": "行军",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": {},
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "adjacent_owned_or_neutral",
+    "conditions": {}
   },
   {
-	"id": "assault",
-	"name": "攻城",
-	"token_color": "BLACK",
-	"token_count": 1,
-	"cost": { "grain": 100 },
-	"category": "BLACK_MILITARY",
-	"requires_map_target": true,
-	"target_filter": "adjacent_enemy",
-	"conditions": { "grain_min": 100 }
+    "id": "assault",
+    "name": "攻城",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": { "grain": 100 },
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "adjacent_enemy",
+    "conditions": { "grain_min": 100 }
   },
   {
-	"id": "build",
-	"name": "建造",
-	"token_color": "GOLD",
-	"token_count": 1,
-	"cost": {},
-	"category": "GOLD_BUILD",
-	"requires_map_target": true,
-	"target_filter": "owned_empty_non_capital",
-	"conditions": {},
-	"sub_actions": ["build_fortress", "build_resource", "build_barracks", "build_academy", "build_tavern", "build_workshop"]
+    "id": "build",
+    "name": "建造",
+    "token_color": "GOLD",
+    "token_count": 1,
+    "cost": {},
+    "category": "GOLD_BUILD",
+    "requires_map_target": true,
+    "target_filter": "owned_empty_non_capital",
+    "conditions": {},
+    "sub_actions": ["build_fortress", "build_resource", "build_barracks", "build_academy", "build_tavern", "build_workshop"]
   },
   {
-	"id": "trade",
-	"name": "贸易",
-	"token_color": "RED",
-	"token_count": 1,
-	"cost": { "grain": 50 },
-	"effect": { "silver": 200 },
-	"category": "RED_PEOPLE",
-	"requires_map_target": false,
-	"conditions": { "grain_min": 50 }
+    "id": "trade",
+    "name": "贸易",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "grain": 50 },
+    "effect": { "silver": 200 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": { "grain_min": 50 }
   }
 ]
 ```
@@ -569,24 +569,24 @@ func get_valid_targets(action_id: String) -> Array[Vector2i]:
 # ai_brain.gd 核心逻辑
 
 func decide_action() -> Dictionary:
-	var tokens = game_state.remaining_tokens.duplicate()
-	var context = _gather_context()  # 当前状态快照
+    var tokens = game_state.remaining_tokens.duplicate()
+    var context = _gather_context()  # 当前状态快照
 
-	# 为每枚签的所有可能行动打分
-	var scored_actions = []
-	for token in tokens:
-		var actions = _get_available_actions(token)
-		for action in actions:
-			var score = _score_action(action, token, context)
-			scored_actions.append({
-				"action": action,
-				"token": token,
-				"score": score
-			})
+    # 为每枚签的所有可能行动打分
+    var scored_actions = []
+    for token in tokens:
+        var actions = _get_available_actions(token)
+        for action in actions:
+            var score = _score_action(action, token, context)
+            scored_actions.append({
+                "action": action,
+                "token": token,
+                "score": score
+            })
 
-	# 选最高分
-	scored_actions.sort_custom(func(a, b): return a.score > b.score)
-	return scored_actions[0]
+    # 选最高分
+    scored_actions.sort_custom(func(a, b): return a.score > b.score)
+    return scored_actions[0]
 ```
 
 ### 8.2 打分维度
@@ -617,22 +617,22 @@ func decide_action() -> Dictionary:
   "turn": 12,
   "current_player": 0,
   "players": [
-	{
-	  "id": 0,
-	  "name": "玩家",
-	  "role": "ADAPTABLE",
-	  "grain": 420, "silver": 280, "troops": 550,
-	  "materials": { "STONE": 12, "IRON": 5, "WOOD": 8, "CLOTH": 3 },
-	  "physique": 4, "wisdom": 3, "agility": 3,
-	  "generals": [...], "scholars": [...],
-	  "techs": [],
-	  "victory_progress": { "BLACK": 35, "GOLD": 10, "RED": 15, "CYAN": 5, "PURPLE": 0 }
-	},
-	{ "... AI 玩家 ..." }
+    {
+      "id": 0,
+      "name": "玩家",
+      "role": "ADAPTABLE",
+      "grain": 420, "silver": 280, "troops": 550,
+      "materials": { "STONE": 12, "IRON": 5, "WOOD": 8, "CLOTH": 3 },
+      "physique": 4, "wisdom": 3, "agility": 3,
+      "generals": [...], "scholars": [...],
+      "techs": [],
+      "victory_progress": { "BLACK": 35, "GOLD": 10, "RED": 15, "CYAN": 5, "PURPLE": 0 }
+    },
+    { "... AI 玩家 ..." }
   ],
   "hexes": {
-	"0,0": { "owner": 0, "type": "CAPITAL", "garrison": 300, "durability": 180, "loyalty": 85, "building": -1 },
-	"1,-1": { "owner": 0, "type": "NORMAL", "garrison": 100, "durability": 0, "building": "FORTRESS" }
+    "0,0": { "owner": 0, "type": "CAPITAL", "garrison": 300, "durability": 180, "loyalty": 85, "building": -1 },
+    "1,-1": { "owner": 0, "type": "NORMAL", "garrison": 100, "durability": 0, "building": "FORTRESS" }
   },
   "jade_seal_hex": "2,-2",
   "random_seed": 123456
