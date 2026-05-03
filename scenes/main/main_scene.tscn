@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_scene.gd" id="1"]
+
+[node name="MainScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1")
+
+[node name="TopBar" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 48.0
+
+[node name="ResourceRow" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="GrainLabel" type="Label" parent="TopBar/ResourceRow"]
+layout_mode = 2
+text = "粮草: 500"
+
+[node name="SilverLabel" type="Label" parent="TopBar/ResourceRow"]
+layout_mode = 2
+text = "银两: 300"
+
+[node name="TroopsLabel" type="Label" parent="TopBar/ResourceRow"]
+layout_mode = 2
+text = "兵力: 600"
+
+[node name="TurnLabel" type="Label" parent="TopBar/ResourceRow"]
+layout_mode = 2
+text = "第 1 回合"
+
+[node name="BodyContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 1
+
+[node name="SidePanel" type="PanelContainer" parent="BodyContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(340, 0)
+
+[node name="SideVBox" type="VBoxContainer" parent="BodyContainer/SidePanel"]
+layout_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+text = ""
+
+[node name="TokenBar" type="HBoxContainer" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+
+[node name="Token1" type="Button" parent="BodyContainer/SidePanel/SideVBox/TokenBar"]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Token2" type="Button" parent="BodyContainer/SidePanel/SideVBox/TokenBar"]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Token3" type="Button" parent="BodyContainer/SidePanel/SideVBox/TokenBar"]
+layout_mode = 2
+disabled = true
+text = "-"
+
+[node name="Separator1" type="HSeparator" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+
+[node name="ActionScroll" type="ScrollContainer" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionList" type="VBoxContainer" parent="BodyContainer/SidePanel/SideVBox/ActionScroll"]
+layout_mode = 2
+
+[node name="Separator2" type="HSeparator" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+
+[node name="EndTurnButton" type="Button" parent="BodyContainer/SidePanel/SideVBox"]
+layout_mode = 2
+text = "结束回合"
+
+[node name="MapContainer" type="PanelContainer" parent="BodyContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="DrawOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+visible = false
+
+[node name="DrawLabel" type="Label" parent="DrawOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.4
+anchor_right = 0.5
+anchor_bottom = 0.4
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "抽取令签中..."
+
+[node name="DrawTokens" type="HBoxContainer" parent="DrawOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="DT1" type="Label" parent="DrawOverlay/DrawTokens"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 120)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DT2" type="Label" parent="DrawOverlay/DrawTokens"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 120)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DT3" type="Label" parent="DrawOverlay/DrawTokens"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 120)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HexInfoPopup" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 200.0
+offset_right = 600.0
+offset_bottom = 400.0
+visible = false
+
+[node name="HexInfoLabel" type="Label" parent="HexInfoPopup"]
+layout_mode = 2
+text = ""

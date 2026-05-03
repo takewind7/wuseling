@@ -1,0 +1,38 @@
+{
+  "easy": {
+    "name": "简单",
+    "strategy": "greedy_single_token",
+    "weights": {
+      "victory_push": 2.0,
+      "resource_need": 1.5,
+      "threat_response": 1.8,
+      "defense_consolidation": 1.2,
+      "random_jitter": 0.3
+    },
+    "lookahead_tokens": 0
+  },
+  "normal": {
+    "name": "普通",
+    "strategy": "two_token_lookahead",
+    "weights": {
+      "victory_push": 2.0,
+      "resource_need": 1.5,
+      "threat_response": 1.8,
+      "defense_consolidation": 1.2,
+      "random_jitter": 0.2
+    },
+    "lookahead_tokens": 2
+  },
+  "hard": {
+    "name": "困难",
+    "strategy": "full_planning",
+    "weights": {
+      "victory_push": 2.5,
+      "resource_need": 1.5,
+      "threat_response": 2.0,
+      "defense_consolidation": 1.5,
+      "random_jitter": 0.1
+    },
+    "lookahead_tokens": 3
+  }
+}

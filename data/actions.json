@@ -1,0 +1,268 @@
+[
+  {
+    "id": "recruit_troops",
+    "name": "征兵",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": { "grain": 100 },
+    "effect": { "troops": 200 },
+    "category": "BLACK_MILITARY",
+    "requires_map_target": false,
+    "conditions": { "grain_min": 100 }
+  },
+  {
+    "id": "march",
+    "name": "行军",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": {},
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "adjacent_owned_or_neutral",
+    "conditions": {}
+  },
+  {
+    "id": "assault",
+    "name": "攻城",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": { "grain": 100 },
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "adjacent_enemy",
+    "conditions": { "grain_min": 100 }
+  },
+  {
+    "id": "train",
+    "name": "练兵",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": {},
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "owned_with_garrison",
+    "conditions": {}
+  },
+  {
+    "id": "requisition",
+    "name": "征粮",
+    "token_color": "BLACK",
+    "token_count": 1,
+    "cost": {},
+    "effect": { "grain": 100 },
+    "category": "BLACK_MILITARY",
+    "requires_map_target": true,
+    "target_filter": "owned",
+    "conditions": {}
+  },
+  {
+    "id": "build",
+    "name": "建造",
+    "token_color": "GOLD",
+    "token_count": 1,
+    "cost": {},
+    "category": "GOLD_BUILD",
+    "requires_map_target": true,
+    "target_filter": "owned_empty_non_capital",
+    "conditions": {},
+    "sub_actions": ["build_fortress", "build_resource", "build_barracks", "build_academy", "build_tavern", "build_workshop"]
+  },
+  {
+    "id": "fortify",
+    "name": "加固",
+    "token_color": "GOLD",
+    "token_count": 1,
+    "cost": { "stone": 2 },
+    "category": "GOLD_BUILD",
+    "requires_map_target": true,
+    "target_filter": "owned",
+    "conditions": {}
+  },
+  {
+    "id": "demolish",
+    "name": "拆除",
+    "token_color": "GOLD",
+    "token_count": 1,
+    "cost": {},
+    "category": "GOLD_BUILD",
+    "requires_map_target": true,
+    "target_filter": "owned_with_building",
+    "conditions": {}
+  },
+  {
+    "id": "build_road",
+    "name": "修路",
+    "token_color": "GOLD",
+    "token_count": 1,
+    "cost": {},
+    "category": "GOLD_BUILD",
+    "requires_map_target": true,
+    "target_filter": "adjacent_owned_pair",
+    "conditions": {}
+  },
+  {
+    "id": "trade",
+    "name": "贸易",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "grain": 50 },
+    "effect": { "silver": 200 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": { "grain_min": 50 }
+  },
+  {
+    "id": "reverse_trade",
+    "name": "贸易(反向)",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "silver": 200 },
+    "effect": { "grain": 50 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 200 }
+  },
+  {
+    "id": "farm",
+    "name": "屯田",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": {},
+    "category": "RED_PEOPLE",
+    "requires_map_target": true,
+    "target_filter": "owned",
+    "conditions": {}
+  },
+  {
+    "id": "relief",
+    "name": "赈灾",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": {},
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": {}
+  },
+  {
+    "id": "pacify",
+    "name": "安抚",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "silver": 50 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": true,
+    "target_filter": "owned",
+    "conditions": { "silver_min": 50 }
+  },
+  {
+    "id": "recruit_general",
+    "name": "招募武将",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "silver": 150 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 150 }
+  },
+  {
+    "id": "recruit_scholar",
+    "name": "招募文臣",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": { "silver": 100 },
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 100 }
+  },
+  {
+    "id": "maintain_stability",
+    "name": "维稳",
+    "token_color": "RED",
+    "token_count": 1,
+    "cost": {},
+    "category": "RED_PEOPLE",
+    "requires_map_target": false,
+    "conditions": {}
+  },
+  {
+    "id": "culture_activity",
+    "name": "文化活动",
+    "token_color": "CYAN",
+    "token_count": 1,
+    "cost": {},
+    "category": "CYAN_CULTURE",
+    "requires_map_target": false,
+    "conditions": {}
+  },
+  {
+    "id": "recruit_advisor",
+    "name": "招募文士",
+    "token_color": "CYAN",
+    "token_count": 1,
+    "cost": { "silver": 100 },
+    "category": "CYAN_CULTURE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 100 }
+  },
+  {
+    "id": "wonder_foundation",
+    "name": "奇观奠基",
+    "token_color": "CYAN",
+    "token_count": 1,
+    "cost": {},
+    "category": "CYAN_CULTURE",
+    "requires_map_target": false,
+    "conditions": {}
+  },
+  {
+    "id": "tech_research",
+    "name": "科技研发",
+    "token_color": "CYAN",
+    "token_count": 1,
+    "cost": { "silver": 50 },
+    "category": "CYAN_CULTURE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 50 }
+  },
+  {
+    "id": "sacrifice",
+    "name": "祭祀",
+    "token_color": "PURPLE",
+    "token_count": 1,
+    "cost": { "silver": 50 },
+    "category": "PURPLE_MANDATE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 50 }
+  },
+  {
+    "id": "search_seal",
+    "name": "搜寻玉玺",
+    "token_color": "PURPLE",
+    "token_count": 1,
+    "cost": {},
+    "category": "PURPLE_MANDATE",
+    "requires_map_target": false,
+    "conditions": {}
+  },
+  {
+    "id": "proclaim",
+    "name": "宣告",
+    "token_color": "PURPLE",
+    "token_count": 1,
+    "cost": {},
+    "category": "PURPLE_MANDATE",
+    "requires_map_target": true,
+    "target_filter": "enemy_player",
+    "conditions": {}
+  },
+  {
+    "id": "contest_seal",
+    "name": "争夺",
+    "token_color": "PURPLE",
+    "token_count": 1,
+    "cost": { "silver": 200 },
+    "category": "PURPLE_MANDATE",
+    "requires_map_target": false,
+    "conditions": { "silver_min": 200 }
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 0,
+    "name": "堡垒",
+    "cost": { "stone": 4, "iron": 2, "silver": 100 },
+    "effect": "defense_bonus",
+    "effect_value": 0.5,
+    "max_per_player": -1,
+    "description": "驻军防御战斗力 +50%"
+  },
+  {
+    "id": 1,
+    "name": "资源场",
+    "cost": { "wood": 3, "stone": 2, "silver": 80 },
+    "effect": "token_generation",
+    "effect_value": 1,
+    "max_per_player": 1,
+    "description": "每2回合额外产出1枚指定色签（需驻军）"
+  },
+  {
+    "id": 2,
+    "name": "兵营",
+    "cost": { "iron": 4, "cloth": 2, "silver": 120 },
+    "effect": "recruit_boost",
+    "effect_value": 0.3,
+    "max_per_player": 1,
+    "description": "该格征兵数量 +30%"
+  },
+  {
+    "id": 3,
+    "name": "学院",
+    "cost": { "wood": 4, "cloth": 3, "silver": 100 },
+    "effect": "cyan_boost",
+    "effect_value": 0.25,
+    "max_per_player": 1,
+    "description": "青令效果 +25%"
+  },
+  {
+    "id": 4,
+    "name": "酒馆",
+    "cost": { "wood": 2, "cloth": 2, "silver": 60 },
+    "effect": "free_recruit",
+    "effect_value": 5,
+    "max_per_player": 1,
+    "description": "每5回合免费招募1次"
+  },
+  {
+    "id": 5,
+    "name": "工坊",
+    "cost": { "stone": 3, "iron": 3, "silver": 90 },
+    "effect": "material_production",
+    "effect_value": 2,
+    "max_per_player": 2,
+    "description": "每回合产出2份随机材料；建在资源点上银两翻倍"
+  }
+]

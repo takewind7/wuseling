@@ -1,0 +1,30 @@
+[
+  {
+    "id": 0,
+    "name": "石材",
+    "passive_per_hex": 0.5,
+    "sources": ["passive", "relief_event"],
+    "used_for": ["fortress", "resource_field", "workshop", "fortify"]
+  },
+  {
+    "id": 1,
+    "name": "铁材",
+    "passive_per_hex": 0.3,
+    "sources": ["passive", "trade"],
+    "used_for": ["fortress", "barracks", "workshop"]
+  },
+  {
+    "id": 2,
+    "name": "木材",
+    "passive_per_hex": 0.4,
+    "sources": ["passive", "relief_event"],
+    "used_for": ["resource_field", "academy", "tavern"]
+  },
+  {
+    "id": 3,
+    "name": "布料",
+    "passive_per_hex": 0.2,
+    "sources": ["passive", "trade"],
+    "used_for": ["barracks", "academy", "tavern"]
+  }
+]
