@@ -63,6 +63,9 @@ func _draw() -> void:
     else:
         fill_color = Color(0.25, 0.25, 0.28, 1.0)
 
+    if is_selected:
+        fill_color = Color(0.3, 0.1, 0.55, 1.0)
+
     draw_polygon(points, [fill_color])
 
     if is_highlighted:
@@ -79,10 +82,11 @@ func _draw() -> void:
                 outline_color = Color(0.9, 0.75, 0.15, 1.0)
         draw_polyline(outline, outline_color, 1.5)
 
-    if is_selected and not is_highlighted:
-        var sel_points: PackedVector2Array = _hex_corners(HEX_RADIUS - 2)
+    if is_selected:
+        var sel_points: PackedVector2Array = _hex_corners(HEX_RADIUS - 6)
         var sel_outline: PackedVector2Array = sel_points + PackedVector2Array([sel_points[0]])
-        draw_polyline(sel_outline, Color(0.2, 0.6, 1.0, 1.0), 3.0)
+        var sel_col: Color = Color(1.0, 0.25, 0.7, 1.0) if not is_highlighted else Color(1.0, 0.8, 1.0, 1.0)
+        draw_polyline(sel_outline, sel_col, 4.0)
 
     if hex_data and hex_data.building >= 0:
         var bld_name: String = _building_char(hex_data.building)
@@ -102,13 +106,17 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
         hex_clicked.emit(axial_q, axial_r)
 
 func _on_mouse_entered() -> void:
-    if is_highlighted:
+    if is_selected:
+        modulate = Color(1.3, 1.1, 1.6, 1.0)
+    elif is_highlighted:
         modulate = Color(0.4, 3.0, 0.4, 1.0)
     else:
         modulate = Color(1.3, 1.3, 1.3, 1.0)
 
 func _on_mouse_exited() -> void:
-    if is_highlighted:
+    if is_selected:
+        modulate = Color(1.0, 1.0, 1.0, 1.0)
+    elif is_highlighted:
         modulate = Color(0.3, 2.5, 0.3, 1.0)
     else:
         modulate = Color(1.0, 1.0, 1.0, 1.0)
@@ -126,10 +134,15 @@ func clear_highlight() -> void:
 
 func set_selected() -> void:
     is_selected = true
+    modulate = Color(1.0, 1.0, 1.0, 1.0)
     queue_redraw()
 
 func clear_selected() -> void:
     is_selected = false
+    if is_highlighted:
+        modulate = Color(0.3, 2.5, 0.3, 1.0)
+    else:
+        modulate = Color(1.0, 1.0, 1.0, 1.0)
     queue_redraw()
 
 func update_visual(data: HexTileData) -> void:

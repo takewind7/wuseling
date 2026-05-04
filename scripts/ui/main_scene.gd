@@ -360,11 +360,9 @@ func _is_adjacent_to_owned(data: HexTileData, player_id: int) -> bool:
 
 func _on_hex_clicked(q: int, r: int) -> void:
     GameState.selected_hex = Vector2i(q, r)
-    hex_map.clear_all_selected()
-    hex_map.set_hex_selected(q, r)
-    _sel_q = q
-    _sel_r = r
     if selected_action.is_empty():
+        hex_map.clear_all_selected()
+        hex_map.set_hex_selected(q, r)
         _show_hex_info(q, r)
         return
     if not selected_action.get("requires_map_target", false):
@@ -383,6 +381,8 @@ func _on_hex_clicked(q: int, r: int) -> void:
         if data.building >= 0:
             _show_toast("此处已建造有单位，无法重新建造", Color.RED)
             return
+        hex_map.clear_all_selected()
+        hex_map.set_hex_selected(q, r)
         _show_building_popup(q, r)
         return
     _execute_selected_action(q, r)
